@@ -1,0 +1,85 @@
+* { box-sizing: border-box }
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #182f43;
+  background: #fffcf5;
+  -webkit-text-size-adjust: 100%;
+  --sub: #4c6070;
+  --link: #105e8a;
+}
+body, h1, h2, p { margin: 0 }
+a { color: var(--link); text-underline-offset: .22em; text-decoration-thickness: 1px }
+a:focus-visible, summary:focus-visible { outline: 3px solid #1571ad; outline-offset: 4px }
+a:hover { text-decoration-thickness: 2px }
+.wrap { width: min(100% - 44px, 790px); margin: 0 auto }
+header { background: linear-gradient(169deg, #a5d4fb, #e4f3ff); overflow: hidden }
+nav, footer, .links, .brand, .switch, .item { display: flex; align-items: center }
+nav, footer { justify-content: space-between }
+nav { padding-top: 26px; gap: 12px }
+nav a, .item { text-decoration: none; color: inherit }
+.brand { font-size: 20px; font-weight: 740; letter-spacing: -.04em; gap: 10px }
+.brand img { width: 37px; height: 37px }
+.switch { gap: 7px; font-size: 14px; font-weight: 550; padding: 0 16px; height: 40px; border-radius: 26px; background: #ffffffb3 }
+.switch:hover { background: white }
+.hero { position: relative; display: flex; align-items: center; min-height: 220px; padding: 46px 0 50px }
+.hero > div { width: 70%; position: relative; z-index: 1 }
+h1 { font-size: clamp(38px, 5.5vw, 58px); font-weight: 780; line-height: 1.07; letter-spacing: -.055em; text-wrap: balance }
+:lang(zh) h1 { letter-spacing: .015em }
+.hero p { margin-top: 14px; color: #38556b; line-height: 1.5; font-size: 16px; text-wrap: pretty }
+.cat { position: absolute; bottom: -21px; right: -12px; width: 31%; height: auto }
+main { padding: 42px 0 56px; min-height: 37vh }
+main p { font-size: 17px; line-height: 1.75; color: #324957; overflow-wrap: anywhere }
+main p + p { margin-top: 12px }
+main p.lead { font-size: 21px; line-height: 1.55; letter-spacing: -.015em; color: #1b3446; font-weight: 550 }
+h2 { font-size: 23px; line-height: 1.3; letter-spacing: -.025em; margin: 32px 0 10px }
+:lang(zh) h2, :lang(zh) p.lead { letter-spacing: 0 }
+article { max-width: 704px }
+section { margin-top: 36px }
+.item { gap: 18px; padding: 21px 23px; border-radius: 22px; background: #f3f0e7; line-height: 1.5 }
+.item + .item { margin-top: 13px }
+.item:hover { background: #ebe8de }
+.item strong { display: block; font-size: 20px; font-weight: 680; letter-spacing: -.015em }
+.item span { font-size: 15px; color: var(--sub) }
+.item b { margin-left: auto; font-size: 21px; font-weight: 400 }
+.tile { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 17px; background: #ffe39a }
+.item:nth-child(2) .tile { background: #bde8d5 }
+.item:nth-child(3) .tile { background: #ccdef8 }
+.contact { background: #fff0c1; padding: 26px 28px; border-radius: 22px }
+.contact h2 { margin-top: 0 }
+.contact a { display: inline-block; font-weight: 660; color: #18394d; font-size: 19px; overflow-wrap: anywhere }
+details { border-bottom: 1px solid #e2e1da }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; font-size: 18px; font-weight: 620; line-height: 1.4; padding: 20px 0; list-style: none }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; font-size: 24px; line-height: 1; color: var(--sub); font-weight: 400 }
+details[open] summary::after { content: "−" }
+details p { padding-bottom: 22px }
+footer { border-top: 1px solid #e2e1da; padding: 23px 0 36px; gap: 18px; font-size: 14px; color: var(--sub); flex-wrap: wrap }
+.links { column-gap: 20px; flex-wrap: wrap }
+footer a { padding: 10px 0; color: inherit }
+@media(max-width: 620px) {
+  nav { padding-top: 19px }
+  .brand { font-size: 18px; gap: 8px }
+  .brand img { width: 32px; height: 32px }
+  .hero { min-height: 181px; padding: 36px 0 32px }
+  .hero > div { width: 68% }
+  .hero p { font-size: 14px; margin-top: 11px }
+  .cat { width: 38%; right: -14px; bottom: -10px }
+  h1 { font-size: clamp(30px, 8.5vw, 41px) }
+  main { padding: 26px 0 38px }
+  main p { font-size: 16px }
+  main p.lead, .contact a { font-size: 18px }
+  h2 { font-size: 21px; margin-top: 28px }
+  .contact { padding: 20px }
+  .item { padding: 18px 15px; gap: 13px; border-radius: 18px }
+  .item strong, summary { font-size: 17px }
+  .item span { font-size: 14px }
+  .tile { width: 42px; height: 42px; border-radius: 13px }
+  .tile svg { width: 24px }
+  footer { flex-direction: column-reverse; align-items: start }
+}
+@media print {
+  nav, .cat, footer { display: none }
+  .hero { min-height: auto; padding: 0 }
+  h2 { break-after: avoid }
+}
